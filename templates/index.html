@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Finder | Smart Recommendations</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #182848, #4b6cb7);
+            color: white;
+            padding: 35px 8% 65px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 65px;
+        }
+
+        .brand {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-note {
+            color: #ddd;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #b9d0ff;
+        }
+
+        h1 {
+            font-size: clamp(35px, 6vw, 60px);
+            margin: 20px 0;
+            line-height: 1.15;
+        }
+
+        h1 span {
+            color: #a9c6ff;
+        }
+
+        .hero-content > p {
+            color: #e0e7f5;
+            margin-bottom: 30px;
+        }
+
+        .search-form {
+            display: flex;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            gap: 8px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 14px;
+            font-size: 15px;
+        }
+
+        .search-form button {
+            border: none;
+            background: #4263eb;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .search-form button:hover {
+            background: #304fc5;
+        }
+
+        .examples {
+            margin-top: 18px;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        .examples a {
+            color: white;
+            margin-left: 12px;
+        }
+
+        .content {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dark {
+            color: #4263eb;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .muted {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .result-count {
+            background: #e8edff;
+            color: #3654bb;
+            padding: 10px 16px;
+            border-radius: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0,0,0,.07);
+        }
+
+        .image-wrap {
+            height: 190px;
+            background: #f0f1f5;
+        }
+
+        .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .category {
+            color: #4263eb;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .card-body h3 {
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+
+        .card-bottom strong {
+            font-size: 18px;
+        }
+
+        .match {
+            color: #16864b;
+            background: #e5f8ed;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .empty, .welcome {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .empty p {
+            margin-top: 12px;
+            color: #777;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .step span {
+            color: #4263eb;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .step p {
+            color: #777;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #182848;
+            color: white;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                margin-bottom: 40px;
+            }
+
+            .nav-note {
+                display: none;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form button {
+                width: 100%;
+            }
+
+            .steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="hero">
+    <nav>
+        <a class="brand" href="/">✦ Product Finder</a>
+        <span class="nav-note">Smart product discovery</span>
+    </nav>
+
+    <div class="hero-content">
+        <span class="eyebrow">AI-POWERED DISCOVERY</span>
+
+        <h1>Find products that<br>
+            <span>match your needs.</span>
+        </h1>
+
+        <p>Describe what you're looking for. We'll find similar products from our catalogue.</p>
+
+        <form class="search-form" method="POST" action="/">
+            <input
+                type="text"
+                name="search"
+                value="{{ search_text }}"
+                placeholder="Try wireless bluetooth headphones..."
+                required
+            >
+            <button type="submit">Find matches →</button>
+        </form>
+
+        <div class="examples">
+            Try:
+            <a href="#" onclick="searchExample('bluetooth wireless headphones'); return false;">Headphones</a>
+            <a href="#" onclick="searchExample('running sports shoes'); return false;">Running shoes</a>
+            <a href="#" onclick="searchExample('portable battery charger'); return false;">Power bank</a>
+        </div>
+    </div>
+</header>
+
+<main class="content">
+
+    {% if searched %}
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow dark">YOUR RESULTS</span>
+            <h2>Recommended products</h2>
+            <p class="muted">Based on: <strong>{{ search_text }}</strong></p>
+        </div>
+
+        <span class="result-count">
+            {{ recommendations|length }} matches
+        </span>
+    </div>
+
+    {% if recommendations %}
+
+    <div class="product-grid">
+
+        {% for product in recommendations %}
+
+        <article class="product-card">
+
+            <div class="image-wrap">
+                <img
+                    src="{{ product.image }}"
+                    alt="{{ product.name }}"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="card-body">
+
+                <span class="category">{{ product.category }}</span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+                <div class="card-bottom">
+                    <strong>
+                        ₹{{ "{:,.0f}".format(product.price|float) }}
+                    </strong>
+
+                    <span class="match">
+                        {{ product.similarity }}% match
+                    </span>
+                </div>
+
+            </div>
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No similar products found</h3>
+        <p>Try a broader description, such as bluetooth audio or sports shoes.</p>
+    </div>
+
+    {% endif %}
+
+    {% else %}
+
+    <div class="welcome">
+
+        <span class="eyebrow dark">HOW IT WORKS</span>
+
+        <h2>Simple search. Smarter discovery.</h2>
+
+        <p class="muted">
+            The app compares your words with product names,
+            categories and descriptions using text similarity.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <span>01</span>
+                <h3>Describe</h3>
+                <p>Enter a product or its features.</p>
+            </div>
+
+            <div class="step">
+                <span>02</span>
+                <h3>Compare</h3>
+                <p>TF-IDF and cosine similarity rank the catalogue.</p>
+            </div>
+
+            <div class="step">
+                <span>03</span>
+                <h3>Discover</h3>
+                <p>See the closest matching products.</p>
+            </div>
+
+        </div>
+    </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <span>✦ Product Finder</span>
+    <span>Built with Python · Flask · Scikit-learn</span>
+</footer>
+
+<script>
+    function searchExample(value) {
+        const input = document.querySelector('input[name="search"]');
+        input.value = value;
+        document.querySelector('.search-form').requestSubmit();
+    }
+</script>
+
+</body>
+</html>
